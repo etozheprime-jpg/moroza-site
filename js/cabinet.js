@@ -88,8 +88,8 @@
             <p>KASKO: ${dl(d.kasko)}</p><p>TPVCA: ${dl(d.tpvca)}</p><p>TA: ${dl(d.ta)}</p>
             <button class="btn btn-outline btn-sm" type="button" id="notifyBtn">${t('cab.notify')}</button>
           </div>
-          <div class="card ltsa-mini"><h3>🛂 ${t('cab.ltsa')}</h3><p class="muted">${t('ltsa.lead')}</p>
-            <div class="row-actions" style="margin:0"><button class="btn btn-primary" type="button" data-ltsa-open>${t('ltsa.open')}</button><button class="btn btn-outline" type="button" data-cam>📷 ${t('cab.addDoc')}</button></div></div>
+          <div class="card ltsa-mini"><h3>${t('cab.ltsa')}</h3><p class="muted">${t('ltsa.lead')}</p>
+            <div class="row-actions" style="margin:0"><button class="btn btn-primary" type="button" data-ltsa-open>${t('ltsa.open')}</button><button class="btn btn-outline" type="button" data-cam>${t('cab.addDoc')}</button></div></div>
         </div>`;
       bindCommon();
     },
@@ -103,7 +103,7 @@
             <div><span>${t('cab.mileage')}</span>${A().num(d.mileageNow)} ${t('unit.km')}</div><div><span>+ ${t('cab.mileage')}</span>${A().num(d.mileageNow - d.mileageStart)} ${t('unit.km')}</div>
           </div></div>
         <div class="card"><h3>${t('cab.compliance')}</h3><p>KASKO: ${dl(d.kasko)}</p><p>TPVCA: ${dl(d.tpvca)}</p><p>TA: ${dl(d.ta)}</p>
-          <button class="btn btn-primary" type="button" data-cam data-cam-type="ta">📷 ${t('cab.addDoc')}</button></div></div>`;
+          <button class="btn btn-primary" type="button" data-cam data-cam-type="ta">${t('cab.addDoc')}</button></div></div>`;
       bindCommon();
     },
     'driver:payments'() {
@@ -124,7 +124,7 @@
           ${kpi(t('cab.plan'), t(plan.nameKey), `<span class="small muted">${s.used} / ${s.total === Infinity ? '∞' : s.total}</span>`)}
         </div>
         <h3>${t('cab.alerts')}</h3>${complianceTable(cars.filter(c => Math.max(lvl(c.kasko), lvl(c.tpvca), lvl(c.ta)) > 0))}
-        <div class="row-actions" style="margin-top:16px"><button class="btn btn-primary" type="button" data-cam>📷 ${t('cab.addDoc')}</button><button class="btn btn-outline" type="button" id="notifyBtn">${t('cab.notify')}</button></div>`;
+        <div class="row-actions" style="margin-top:16px"><button class="btn btn-primary" type="button" data-cam>${t('cab.addDoc')}</button><button class="btn btn-outline" type="button" id="notifyBtn">${t('cab.notify')}</button></div>`;
       bindCommon();
     },
     'fleet:fleetCars'() {
@@ -134,7 +134,7 @@
           <td>${dot(c.kasko)}</td><td>${dot(c.tpvca)}</td><td>${dot(c.ta)}</td></tr>`));
     },
     'fleet:compliance'() {
-      view.innerHTML = complianceTable(D.FLEET_CARS) + `<div class="row-actions" style="margin-top:16px"><button class="btn btn-primary" type="button" data-cam>📷 ${t('cab.addDoc')}</button></div>`;
+      view.innerHTML = complianceTable(D.FLEET_CARS) + `<div class="row-actions" style="margin-top:16px"><button class="btn btn-primary" type="button" data-cam>${t('cab.addDoc')}</button></div>`;
       bindCommon();
     },
     'fleet:listings'() {
@@ -191,7 +191,7 @@
 
     // ===== COMMON =====
     async 'common:docs'() {
-      view.innerHTML = `<div class="row-actions"><button class="btn btn-primary" type="button" data-cam>📷 ${t('cab.addDoc')}</button></div><div class="doc-grid" id="docGrid"></div>`;
+      view.innerHTML = `<div class="row-actions"><button class="btn btn-primary" type="button" data-cam>${t('cab.addDoc')}</button></div><div class="doc-grid" id="docGrid"></div>`;
       bindCommon();
       const docs = await API.docs.list();
       const grid = $('#docGrid');
@@ -207,7 +207,7 @@
       const have = items.filter(i => i.doc).length;
       view.innerHTML = `
         <div class="card ltsa-hero">
-          <div><h3>🛂 ${t('ltsa.title')}</h3><p class="muted">${t('ltsa.lead')}</p>
+          <div><h3>${t('ltsa.title')}</h3><p class="muted">${t('ltsa.lead')}</p>
             <div class="progress" style="max-width:360px"><i style="width:${Math.round(have / items.length * 100)}%"></i></div>
             <p class="small muted" style="margin:.5em 0 0">${t('ltsa.ready', { n: have, t: items.length })}</p></div>
           <button class="btn btn-primary btn-lg ltsa-big" type="button" data-ltsa-open>${t('ltsa.open')}</button>
@@ -217,7 +217,7 @@
             <div class="ltsa-thumb">${i.doc && i.doc.image ? `<img src="${i.doc.image}" alt="">` : i.doc ? '📄' : '＋'}</div>
             <div class="ltsa-info"><strong>${A().esc(t(i.type.key))}</strong>
               <span>${i.doc ? (i.doc.expires ? dl(i.doc.expires) : `<span class="tag tag-ok">${t('ltsa.ok')}</span>`) : `<span class="tag tag-bad">${t('ltsa.missing')}</span>`}</span></div>
-            <button class="btn ${i.doc ? 'btn-ghost' : 'btn-outline'} btn-sm" type="button" data-cam data-cam-type="${i.type.id}">${i.doc ? t('ltsa.replace') : '📷 ' + t('ltsa.add')}</button>
+            <button class="btn ${i.doc ? 'btn-ghost' : 'btn-outline'} btn-sm" type="button" data-cam data-cam-type="${i.type.id}">${i.doc ? t('ltsa.replace') : '' + t('ltsa.add')}</button>
           </article>`).join('')}</div>
         <p class="small muted" style="margin-top:14px">${t('ltsa.note')}</p>`;
       bindCommon();
@@ -393,7 +393,7 @@
       i = Math.max(0, items.findIndex(x => x.doc));
       el.classList.remove('hidden'); document.body.classList.add('lock');
       show();
-      try { if ('wakeLock' in navigator) { lock = await navigator.wakeLock.request('screen'); $('#lvAwake').textContent = '☀ ' + t('ltsa.awake'); } } catch (e) { lock = null; }
+      try { if ('wakeLock' in navigator) { lock = await navigator.wakeLock.request('screen'); $('#lvAwake').textContent = '' + t('ltsa.awake'); } } catch (e) { lock = null; }
       try { if (el.requestFullscreen && matchMedia('(max-width: 900px)').matches) await el.requestFullscreen(); } catch (e) {}
     }
     function close() {
@@ -409,7 +409,7 @@
       $('#lvCount').textContent = `${i + 1} / ${items.length}`;
       stage.innerHTML = it.doc && it.doc.image ? `<img src="${it.doc.image}" alt="${A().esc(t(it.type.key))}">`
         : it.doc ? `<div class="lv-empty">📄 ${A().esc(it.doc.file || '')}</div>`
-        : `<div class="lv-empty">${t('ltsa.noImage')}<button class="btn btn-primary" type="button" data-lv-add="${it.type.id}">📷 ${t('ltsa.add')}</button></div>`;
+        : `<div class="lv-empty">${t('ltsa.noImage')}<button class="btn btn-primary" type="button" data-lv-add="${it.type.id}">${t('ltsa.add')}</button></div>`;
       $('#lvDots').innerHTML = items.map((x, k) => `<i class="${k === i ? 'on' : ''} ${x.doc ? '' : 'miss'}"></i>`).join('');
     }
     const go = d => { i = (i + d + items.length) % items.length; show(); };

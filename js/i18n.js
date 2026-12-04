@@ -72,8 +72,8 @@
       'cookies.title': 'Slapukai', 'cookies.text': 'Naudojame būtinus slapukus svetainei veikti. Analitiniai ir rinkodaros slapukai — tik su jūsų sutikimu.',
       'cookies.necessary': 'Būtini', 'cookies.analytics': 'Analitika', 'cookies.marketing': 'Rinkodara', 'cookies.settings': 'Nustatymai', 'cookies.reject': 'Tik būtini', 'cookies.accept': 'Priimti visus', 'cookies.save': 'Išsaugoti pasirinkimą', 'cookies.saved': 'Slapukų nustatymai išsaugoti',
       'as.name': 'MOROZA asistentas', 'as.online': 'Prisijungęs', 'as.listening': 'Klausausi…', 'as.placeholder': 'Paklauskite…', 'as.send': 'Siųsti',
-      'as.teaser': '👋 Sveiki! Padėsiu išsirinkti automobilį nuomai ar išperkamajai nuomai. Galite kalbėti balsu.',
-      'as.remind': 'Vis dar čia? Galiu per 30 sekundžių parinkti automobilį pagal jūsų biudžetą 🚕',
+      'as.teaser': 'Sveiki! Padėsiu išsirinkti automobilį nuomai ar išperkamajai nuomai. Galite kalbėti balsu.',
+      'as.remind': 'Vis dar čia? Galiu per 30 sekundžių parinkti automobilį pagal jūsų biudžetą',
       'as.noVoice': 'Jūsų naršyklė nepalaiko balso įvesties. Rašykite tekstu arba naudokite Chrome / Safari.',
       'as.micDenied': 'Mikrofonas užblokuotas. Leiskite prieigą naršyklės nustatymuose.',
       'cab.logout': 'Atsijungti', 'cab.overview': 'Apžvalga', 'cab.myCar': 'Mano automobilis', 'cab.payments': 'Mokėjimai', 'cab.docs': 'Dokumentai', 'cab.install': 'Programėlė',
@@ -161,8 +161,8 @@
       'cookies.title': 'Cookies', 'cookies.text': 'Мы используем необходимые cookies для работы сайта. Аналитика и маркетинг — только с вашего согласия.',
       'cookies.necessary': 'Необходимые', 'cookies.analytics': 'Аналитика', 'cookies.marketing': 'Маркетинг', 'cookies.settings': 'Настройки', 'cookies.reject': 'Только необходимые', 'cookies.accept': 'Принять все', 'cookies.save': 'Сохранить выбор', 'cookies.saved': 'Настройки cookies сохранены',
       'as.name': 'Ассистент MOROZA', 'as.online': 'В сети', 'as.listening': 'Слушаю…', 'as.placeholder': 'Спросите…', 'as.send': 'Отправить',
-      'as.teaser': '👋 Привет! Помогу подобрать авто в аренду или выкуп. Можно говорить голосом.',
-      'as.remind': 'Вы ещё здесь? Могу за 30 секунд подобрать машину под ваш бюджет 🚕',
+      'as.teaser': 'Привет! Помогу подобрать авто в аренду или выкуп. Можно говорить голосом.',
+      'as.remind': 'Вы ещё здесь? Могу за 30 секунд подобрать машину под ваш бюджет',
       'as.noVoice': 'Ваш браузер не поддерживает голосовой ввод. Пишите текстом или используйте Chrome / Safari.',
       'as.micDenied': 'Микрофон заблокирован. Разрешите доступ в настройках браузера.',
       'cab.logout': 'Выйти', 'cab.overview': 'Обзор', 'cab.myCar': 'Моя машина', 'cab.payments': 'Платежи', 'cab.docs': 'Документы', 'cab.install': 'Приложение',
@@ -250,8 +250,8 @@
       'cookies.title': 'Cookies', 'cookies.text': 'We use necessary cookies to run the site. Analytics and marketing cookies only with your consent.',
       'cookies.necessary': 'Necessary', 'cookies.analytics': 'Analytics', 'cookies.marketing': 'Marketing', 'cookies.settings': 'Settings', 'cookies.reject': 'Necessary only', 'cookies.accept': 'Accept all', 'cookies.save': 'Save choice', 'cookies.saved': 'Cookie settings saved',
       'as.name': 'MOROZA assistant', 'as.online': 'Online', 'as.listening': 'Listening…', 'as.placeholder': 'Ask anything…', 'as.send': 'Send',
-      'as.teaser': '👋 Hi! I can help you pick a car to rent or rent-to-own. You can use your voice.',
-      'as.remind': 'Still there? I can match a car to your budget in 30 seconds 🚕',
+      'as.teaser': 'Hi! I can help you pick a car to rent or rent-to-own. You can use your voice.',
+      'as.remind': 'Still there? I can match a car to your budget in 30 seconds',
       'as.noVoice': 'Your browser does not support voice input. Type instead or use Chrome / Safari.',
       'as.micDenied': 'Microphone is blocked. Allow access in your browser settings.',
       'cab.logout': 'Log out', 'cab.overview': 'Overview', 'cab.myCar': 'My car', 'cab.payments': 'Payments', 'cab.docs': 'Documents', 'cab.install': 'App',
@@ -311,6 +311,7 @@
     root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     root.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); }); // только доверенные строки словаря
     root.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    root.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
     if (root === document) {
       const m = META[lang];
       const page = new URLSearchParams(location.search).get('p');

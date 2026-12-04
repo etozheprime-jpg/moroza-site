@@ -61,7 +61,7 @@
     reviews(view) {
       const q = API.reviews.queue().slice().reverse();
       const st = { pending: 'warn', approved: 'ok', rejected: 'bad' };
-      view.innerHTML = `<div class="row-actions"><button class="btn btn-outline btn-sm" type="button" id="seedReview">＋ ${t('admin.seedReview')}</button></div>` +
+      view.innerHTML = `<div class="row-actions"><button class="btn btn-outline btn-sm" type="button" id="seedReview">${t('admin.seedReview')}</button></div>` +
         (q.length ? tableHtml([t('form.name'), t('cab.car'), '★', t('form.msg'), t('cab.status'), t('admin.actions')], q.map(r => `<tr>
           <td>${esc(r.name)}</td><td>${esc(r.car)}</td><td>${'★'.repeat(r.rating)}</td><td class="wrap">${esc(r.text[window.I18N.lang] || r.text.lt || '')}</td>
           <td><span class="tag tag-${st[r.status]}">${t('admin.' + r.status)}</span></td>

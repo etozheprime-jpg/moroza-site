@@ -140,7 +140,7 @@
     'autoparkams': () =>
       sec('p-hero', 'nav.forFleets', hero('fp', `<button class="btn btn-primary btn-lg" type="button" data-fleet-signup>${esc(t('fp.cta1'))}</button>
         <a class="btn btn-outline btn-lg" href="#p-plans" data-scroll="p-plans">${esc(t('fp.cta2'))}</a>
-        <button class="btn btn-ghost btn-lg" type="button" data-demo="fleet">▶ ${esc(t('demo.open'))}</button>`), 'page-hero') +
+        <button class="btn btn-ghost btn-lg" type="button" data-demo="fleet">${esc(t('demo.open'))}</button>`), 'page-hero') +
       sec('p-adv', 'adv.title', h2('adv.title') + cards([['users', 'fp.a1'], ['shield', 'fp.a2'], ['grid', 'fp.a3'], ['camera', 'fp.a4'], ['chart', 'fp.a5'], ['bell', 'fp.a6']])) +
       sec('p-why', 'why.title', h2('why.title') + cards([['taxi', 'fp.w1'], ['globe', 'fp.w2'], ['phone', 'fp.w3'], ['gift', 'fp.w4']], 'adv-grid four')) +
       sec('p-how', 'how.title', h2('how.title') + steps('fp.s')) +
@@ -149,7 +149,7 @@
 
     'vairuotojams': () =>
       sec('p-hero', 'nav.forDrivers', hero('dp', routeBtn('nuoma', 'dp.cta1') + routeBtn('isperkamoji-nuoma', 'dp.cta2', 'btn-outline') +
-        `<button class="btn btn-ghost btn-lg" type="button" data-demo="driver">▶ ${esc(t('demo.open'))}</button>`), 'page-hero') +
+        `<button class="btn btn-ghost btn-lg" type="button" data-demo="driver">${esc(t('demo.open'))}</button>`), 'page-hero') +
       sec('p-adv', 'adv.title', h2('adv.title') + cards([['shield', 'dp.a1'], ['euro', 'dp.a2'], ['key', 'dp.a3'], ['bell', 'dp.a4'], ['doc', 'dp.a7'], ['gift', 'dp.a6']])) +
       sec('p-why', 'why.title', h2('why.title') + cards([['taxi', 'dp.w1'], ['globe', 'dp.w2'], ['mic', 'dp.w3'], ['phone', 'dp.w4']], 'adv-grid four')) +
       sec('p-how', 'how.title', h2('how.title') + steps('dp.s')) +

@@ -1,8 +1,8 @@
 /* MOROZA service worker: precache app shell, network-first HTML, stale-while-revalidate assets, offline fallback. */
-const VERSION = 'moroza-v3.0.0';
+const VERSION = 'moroza-v4.0.0';
 const SHELL = [
   './', 'index.html', 'offline.html', 'privacy.html', 'manifest.webmanifest',
-  'css/styles.css',
+  'css/styles.css', 'js/theme.js', 'fonts/onest-latin-wght-normal.woff2', 'fonts/onest-latin-ext-wght-normal.woff2', 'fonts/onest-cyrillic-wght-normal.woff2',
   'js/i18n.js', 'js/i18n-content.js', 'js/i18n-extra.js', 'js/data.js', 'js/api.js', 'js/app.js', 'js/pages.js', 'js/game.js', 'js/assistant.js', 'js/cabinet.js', 'js/admin.js', 'media/hero-poster.jpg',
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];

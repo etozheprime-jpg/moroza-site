@@ -22,11 +22,13 @@
   }
 
   function priceLabel(c) {
-    if (c.deal === 'sale') return `<strong>${money(c.price)}</strong>`;
-    return `<strong>${money(c.price)}</strong><small>${t('unit.week')}</small>`;
+    // цена в виде литовского номерного знака
+    const plate = `<span class="plate" aria-label="${esc(money(c.price))}"><i aria-hidden="true">LT</i><strong>${money(c.price)}</strong></span>`;
+    if (c.deal === 'sale') return plate;
+    return plate + `<small>${t('unit.week')}</small>`;
   }
 
-  const POWER_COLOR = { e: '#3B82F6', pe: '#F8FAFC', peg: '#CBD5E1' };
+  const POWER_COLOR = { e: 'var(--car-e)', pe: 'var(--car-pe)', peg: 'var(--car-peg)' };
   const FUELS = ['pe', 'peg', 'e'];
   function carSvg(body, power) {
     const c = POWER_COLOR[power] || '#F8FAFC';
@@ -43,13 +45,13 @@
       van: 'M50 38 L148 36 Q164 36 174 48 L184 62 L38 62 Z'
     };
     return `<svg viewBox="0 0 236 112" aria-hidden="true">
-      <ellipse cx="118" cy="100" rx="100" ry="6" fill="#000" opacity=".45"/>
+      <ellipse cx="118" cy="100" rx="100" ry="6" fill="var(--car-shade)"/>
       <path d="${shapes[body] || shapes.sedan}" fill="${c}"/>
-      <path d="${win[body] || win.sedan}" fill="#0A0D12" opacity=".85"/>
+      <path d="${win[body] || win.sedan}" fill="var(--car-glass)"/>
       <rect x="196" y="76" width="14" height="5" rx="2" fill="#1D4ED8"/>
       <circle cx="60" cy="92" r="14" fill="#0A0D12"/><circle cx="60" cy="92" r="6" fill="#64748B"/>
       <circle cx="178" cy="92" r="14" fill="#0A0D12"/><circle cx="178" cy="92" r="6" fill="#64748B"/>
-      ${power === 'e' ? '<path d="M112 66 l-6 12 h6 l-3 10 10-14 h-6 l3-8z" fill="#0A0D12"/>' : ''}
+      ${power === 'e' ? '<path d="M112 66 l-6 12 h6 l-3 10 10-14 h-6 l3-8z" fill="#fff"/>' : ''}
     </svg>`;
   }
 
@@ -275,7 +277,7 @@
   function lockedCard(f, i, logged) {
     return `<article class="locked-card" style="--i:${i}" aria-label="${esc(logged ? f.name : t('fleets.hidden'))}">
       <div class="rank-circle sm">${logged ? f.rank : '?'}</div>
-      ${logged ? logo(f) : '<div class="fleet-logo ghost" aria-hidden="true">🔒</div>'}
+      ${logged ? logo(f) : '<div class="fleet-logo ghost" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>'}
       <strong>${logged ? esc(f.name) : esc(t('fleets.secret'))}</strong>
       <span class="small muted">${logged ? `${esc(f.city)} · ★ ${f.rating}` : '███ · ★ █.█'}</span>
       ${logged ? `<button class="link-btn" type="button" data-fleet="${f.id}">${t('fleets.view')}</button>` : ''}
@@ -616,6 +618,26 @@
     buildDots(); fillBrandModel(); renderListings(); renderFleets(); renderPlans(); Reviews.render();
     if ($('#modal-install').open) renderInstall();
   });
+
+  // ---------- theme switcher ----------
+  (function themeUI() {
+    const btn = $('#themeBtn'), menu = $('#themeMenu');
+    const sync = () => {
+      const pref = window.THEME.pref;
+      $$('[data-theme-set]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeSet === pref)));
+      const cur = $(`#themeMenu [data-theme-set="${pref}"] svg`);
+      if (cur) btn.innerHTML = cur.outerHTML;
+    };
+    btn.addEventListener('click', e => { e.stopPropagation(); const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', String(open)); });
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-theme-set]');
+      if (b) { window.THEME.set(b.dataset.themeSet); }
+      if (!e.target.closest('.theme-pick')) { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.classList.add('hidden'); });
+    document.addEventListener('themechange', sync);
+    sync();
+  })();
 
   // ---------- init ----------
   buildDots($$('[data-view="home"] > section.screen'));

@@ -3,6 +3,7 @@
   'use strict';
   const ADD = {
     lt: {
+      'theme.label': 'Tema', 'theme.auto': 'Kaip įrenginyje', 'theme.light': 'Šviesi', 'theme.dark': 'Tamsi',
       'nav.how': 'Kaip veikia', 'nav.demo': 'Demo', 'nav.faq': 'DUK',
       'hero.demoLabel': 'Arba išbandykite kabinetą be registracijos:',
       'how.eyebrow': 'Kaip tai veikia', 'how.landTitle': 'Trys žingsniai — iki automobilio arba iki vairuotojo',
@@ -35,6 +36,7 @@
       'admin.search': 'Paieška…', 'admin.topSaved': 'TOP-3 atnaujintas', 'admin.subs': 'Aktyvios prenumeratos', 'admin.seedReview': 'Sukurti bandomąjį atsiliepimą', 'admin.actions': 'Veiksmai'
     },
     ru: {
+      'theme.label': 'Тема', 'theme.auto': 'Как на устройстве', 'theme.light': 'Светлая', 'theme.dark': 'Тёмная',
       'nav.how': 'Как работает', 'nav.demo': 'Демо', 'nav.faq': 'Вопросы',
       'hero.demoLabel': 'Или попробуйте кабинет без регистрации:',
       'how.eyebrow': 'Как это работает', 'how.landTitle': 'Три шага — до машины или до водителя',
@@ -67,6 +69,7 @@
       'admin.search': 'Поиск…', 'admin.topSaved': 'ТОП-3 обновлён', 'admin.subs': 'Активные подписки', 'admin.seedReview': 'Создать тестовый отзыв', 'admin.actions': 'Действия'
     },
     en: {
+      'theme.label': 'Theme', 'theme.auto': 'Match device', 'theme.light': 'Light', 'theme.dark': 'Dark',
       'nav.how': 'How it works', 'nav.demo': 'Demo', 'nav.faq': 'FAQ',
       'hero.demoLabel': 'Or try the dashboard without signing up:',
       'how.eyebrow': 'How it works', 'how.landTitle': 'Three steps — to a car or to a driver',
