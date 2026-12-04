@@ -24,3 +24,10 @@ Without Supabase env vars the site runs on built-in sample data (`src/lib/data.t
 ## Structure
 - `src/app/[lang]/...` pages · `src/components` UI · `src/lib/i18n.ts` all texts · `src/lib/data.ts` data layer
 - `src/proxy.ts` language redirect from `/` by Accept-Language
+
+## Deploy to Cloudflare (Workers, free plan)
+Uses the OpenNext adapter (`@opennextjs/cloudflare`). Next.js is pinned to 16.4.6 because the adapter does not run 16.5 yet.
+- Local check of the Cloudflare build: `npm run preview`
+- Easiest: Cloudflare dashboard → Workers & Pages → Create → Import a repository → pick this repo.
+  Build command: `npx opennextjs-cloudflare build` · Deploy command: `npx opennextjs-cloudflare deploy`
+- Or from a terminal: `npx wrangler login` then `npm run deploy`
