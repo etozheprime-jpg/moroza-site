@@ -7,7 +7,7 @@
   const { $, $$, esc } = A;
   const t = (k, v) => window.I18N.t(k, v);
   const view = $('#pageView'), home = $('[data-view="home"]');
-  const ROUTES = ['nuoma', 'isperkamoji-nuoma', 'apie-mus', 'autoparkams', 'vairuotojams'];
+  const ROUTES = ['nuoma', 'isperkamoji-nuoma', 'apie-mus', 'autoparkams', 'vairuotojams', 'admin'];
   let current = 'home';
 
   // ---------- icons ----------
@@ -139,7 +139,8 @@
 
     'autoparkams': () =>
       sec('p-hero', 'nav.forFleets', hero('fp', `<button class="btn btn-primary btn-lg" type="button" data-fleet-signup>${esc(t('fp.cta1'))}</button>
-        <a class="btn btn-outline btn-lg" href="#p-plans" data-scroll="p-plans">${esc(t('fp.cta2'))}</a>`), 'page-hero') +
+        <a class="btn btn-outline btn-lg" href="#p-plans" data-scroll="p-plans">${esc(t('fp.cta2'))}</a>
+        <button class="btn btn-ghost btn-lg" type="button" data-demo="fleet">▶ ${esc(t('demo.open'))}</button>`), 'page-hero') +
       sec('p-adv', 'adv.title', h2('adv.title') + cards([['users', 'fp.a1'], ['shield', 'fp.a2'], ['grid', 'fp.a3'], ['camera', 'fp.a4'], ['chart', 'fp.a5'], ['bell', 'fp.a6']])) +
       sec('p-why', 'why.title', h2('why.title') + cards([['taxi', 'fp.w1'], ['globe', 'fp.w2'], ['phone', 'fp.w3'], ['gift', 'fp.w4']], 'adv-grid four')) +
       sec('p-how', 'how.title', h2('how.title') + steps('fp.s')) +
@@ -147,12 +148,24 @@
       sec('p-faq', 'faq.title', h2('faq.title') + faq('fp')),
 
     'vairuotojams': () =>
-      sec('p-hero', 'nav.forDrivers', hero('dp', routeBtn('nuoma', 'dp.cta1') + routeBtn('isperkamoji-nuoma', 'dp.cta2', 'btn-outline')), 'page-hero') +
-      sec('p-adv', 'adv.title', h2('adv.title') + cards([['shield', 'dp.a1'], ['euro', 'dp.a2'], ['key', 'dp.a3'], ['bell', 'dp.a4'], ['doc', 'dp.a5'], ['gift', 'dp.a6']])) +
+      sec('p-hero', 'nav.forDrivers', hero('dp', routeBtn('nuoma', 'dp.cta1') + routeBtn('isperkamoji-nuoma', 'dp.cta2', 'btn-outline') +
+        `<button class="btn btn-ghost btn-lg" type="button" data-demo="driver">▶ ${esc(t('demo.open'))}</button>`), 'page-hero') +
+      sec('p-adv', 'adv.title', h2('adv.title') + cards([['shield', 'dp.a1'], ['euro', 'dp.a2'], ['key', 'dp.a3'], ['bell', 'dp.a4'], ['doc', 'dp.a7'], ['gift', 'dp.a6']])) +
       sec('p-why', 'why.title', h2('why.title') + cards([['taxi', 'dp.w1'], ['globe', 'dp.w2'], ['mic', 'dp.w3'], ['phone', 'dp.w4']], 'adv-grid four')) +
       sec('p-how', 'how.title', h2('how.title') + steps('dp.s')) +
       sec('p-faq', 'faq.title', h2('faq.title') + faq('dp') +
         `<div class="cta-row center-row">${routeBtn('nuoma', 'dp.cta1')}${routeBtn('isperkamoji-nuoma', 'dp.cta2', 'btn-outline')}</div>`)
+  };
+
+  // Вход в админку: ?p=admin (не показывается в меню)
+  PAGES.admin = () => {
+    const s = API.auth.session(), isAdmin = s && s.role === 'admin';
+    return sec('p-admin', 'admin.loginTitle', `<div class="card admin-login">
+      <div class="fleet-logo" style="--c:#1D4ED8;margin:0 auto 14px">A</div>
+      <h1>${esc(t('admin.loginTitle'))}</h1><p class="muted">${esc(t('admin.loginText'))}</p>
+      <div class="cta-row center-row">${isAdmin
+        ? `<button class="btn btn-primary btn-lg" type="button" data-admin-open>${esc(t('admin.open'))}</button>`
+        : `<button class="btn btn-primary btn-lg" type="button" data-demo="admin">${esc(t('admin.demo'))}</button>`}</div></div>`, 'page-hero admin-page');
   };
 
   function renderPage(name) {
@@ -198,6 +211,7 @@
     }
     const s = e.target.closest('[data-scroll]');
     if (s) { e.preventDefault(); document.getElementById(s.dataset.scroll)?.scrollIntoView({ behavior: 'smooth' }); return; }
+    if (e.target.closest('[data-admin-open]')) { window.CABINET.open(); return; }
     if (e.target.closest('[data-fleet-signup]')) {
       if (API.auth.session()) { API.auth.setRole('fleet'); window.CABINET.open('listings'); }
       else A.requireAuth('fleet');

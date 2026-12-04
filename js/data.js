@@ -141,5 +141,35 @@
     { name: 'Ieva', car: 'Toyota RAV4 2021', deal: 'buyout', when: iso(-2) }
   ];
 
-  window.MOROZA_DATA = { CATALOG, BODY, FLEETS, LISTINGS, PLANS, ADDONS, DRIVER, FLEET_CARS, LEADS, REVIEWS, FREE_SLOTS: 3 };
+
+  // Типы документов. ltsa:true — показывать в режиме «LTSA patikra» (ориентировочный список, уточняется у LTSA и автопарка)
+  const DOC_TYPES = [
+    { id: 'license', key: 'doc.license', ltsa: true, scope: 'driver' },
+    { id: 'id', key: 'doc.id', ltsa: true, scope: 'driver' },
+    { id: 'permit', key: 'doc.permit', ltsa: true, scope: 'driver' },
+    { id: 'activity', key: 'doc.activity', ltsa: true, scope: 'driver' },
+    { id: 'reg', key: 'doc.reg', ltsa: true, scope: 'car' },
+    { id: 'tpvca', key: 'doc.tpvca', ltsa: true, scope: 'car', expires: true },
+    { id: 'ta', key: 'doc.ta', ltsa: true, scope: 'car', expires: true },
+    { id: 'contract', key: 'doc.contract', ltsa: true, scope: 'car' },
+    { id: 'trips', key: 'doc.trips', ltsa: true, scope: 'driver' },
+    { id: 'kasko', key: 'doc.kasko', scope: 'car', expires: true },
+    { id: 'act', key: 'doc.act', scope: 'car' },
+    { id: 'other', key: 'doc.other', scope: 'driver' }
+  ];
+
+  // Демо-данные админки
+  const ADMIN = {
+    users: [
+      ['Tomas K.', 'tomas.k@pastas.lt', 'driver', 'starter', -410], ['Neris Mobility', 'info@nerismobility.lt', 'fleet', 'ent', -720],
+      ['Olga M.', 'olga.m@pastas.lt', 'driver', 'starter', -240], ['Baltic Drive Park', 'office@balticdrive.lt', 'fleet', 'pro', -530],
+      ['Andrius P.', 'andrius.p@pastas.lt', 'driver', 'starter', -150], ['Gedimino Fleet', 'fleet@gedimino.lt', 'fleet', 'pro', -380],
+      ['Sergej V.', 'sergej.v@pastas.lt', 'driver', 'starter', -95], ['Žalgirio Auto', 'auto@zalgirio.lt', 'fleet', 'pro', -300],
+      ['Ieva S.', 'ieva.s@pastas.lt', 'driver', 'starter', -60], ['Nemuno Ratai', 'labas@nemunoratai.lt', 'fleet', 'starter', -12]
+    ].map((r, i) => ({ id: 'u' + (i + 1), name: r[0], email: r[1], role: r[2], plan: r[3], created: iso(r[4]) })),
+    revenue: [1180, 1340, 1520, 1610, 1890, 2140] // € по месяцам (демо)
+  };
+  const SETTINGS_DEFAULT = { freeSlots: 3, proPrice: 39, entPrice: 149, trialDays: 14 };
+
+  window.MOROZA_DATA = { CATALOG, BODY, FLEETS, LISTINGS, PLANS, ADDONS, DRIVER, FLEET_CARS, LEADS, REVIEWS, DOC_TYPES, ADMIN, SETTINGS_DEFAULT, FREE_SLOTS: 3 };
 })();

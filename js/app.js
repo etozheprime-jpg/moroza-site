@@ -523,7 +523,7 @@
   const Reviews = (() => {
     const track = $('#revTrack'), dotsEl = $('#revDots');
     let filter = 'all', idx = 0, timer = null, paused = false;
-    const list = () => D.REVIEWS.concat(API.LS.get('myReviews', []).filter(r => r.approved)).filter(r => filter === 'all' || r.deal === filter);
+    const list = () => API.reviews.public().filter(r => filter === 'all' || r.deal === filter);
     const perView = () => innerWidth < 700 ? 1 : innerWidth < 1100 ? 2 : 3;
     const stars = n => '<span class="stars-view" aria-label="' + n + '/5">' + '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i></span>';
     function render() {
@@ -578,15 +578,38 @@
       e.preventDefault();
       const fd = new FormData(e.target);
       if (!String(fd.get('text')).trim() || !String(fd.get('car')).trim()) return;
-      const mine = API.LS.get('myReviews', []);
-      mine.push({ name: (API.auth.session().email || '').split('@')[0].slice(0, 20), city: 'Vilnius', deal: fd.get('deal'), car: String(fd.get('car')).slice(0, 60), rating, months: 1,
-        text: { lt: String(fd.get('text')).slice(0, 600) }, approved: false, at: Date.now() });
-      API.LS.set('myReviews', mine); // продакшен: POST /reviews → модерация
+      const L = window.I18N.lang, txt = String(fd.get('text')).slice(0, 600);
+      API.reviews.submit({ name: (API.auth.session().email || '').split('@')[0].slice(0, 20), city: 'Vilnius', deal: fd.get('deal'), car: String(fd.get('car')).slice(0, 60), rating, months: 1,
+        text: { [L]: txt, lt: txt } }); // попадает в очередь модерации админки
       e.target.reset(); closeModal('review'); toast(t('reviews.thanks'));
     });
     render(); auto();
     return { render };
   })();
+
+  // ---------- hero video (loop) ----------
+  (function heroVideo() {
+    const v = $('#heroVideo'); if (!v) return;
+    const mobile = matchMedia('(max-width: 700px)').matches;
+    v.src = mobile ? v.dataset.srcMobile : v.dataset.srcDesktop;
+    v.muted = true; v.loop = true;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const play = () => { if (!reduce) v.play().catch(() => {}); };
+    v.addEventListener('canplay', () => v.classList.add('ready'), { once: true });
+    // экономим батарею: на паузе, когда экран не виден; при возврате продолжает крутиться
+    new IntersectionObserver(([en]) => en.isIntersecting ? play() : v.pause(), { threshold: 0.05 }).observe(v);
+    document.addEventListener('visibilitychange', () => document.hidden ? v.pause() : play());
+    play();
+  })();
+
+  // ---------- demo modes ----------
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-demo]'); if (!b) return;
+    API.auth.startDemo(b.dataset.demo);
+    updateSessionUI();
+    document.dispatchEvent(new CustomEvent('session', { detail: API.auth.session() }));
+    window.CABINET && window.CABINET.open();
+  });
 
   // ---------- re-render on language change ----------
   document.addEventListener('langchange', () => {
@@ -605,5 +628,5 @@
   if (c) applyConsent(c); else setTimeout(() => showCookieBanner(false), 900);
   if (isStandalone() && API.auth.session()) setTimeout(() => window.CABINET && window.CABINET.open(), 300); // запуск с главного экрана — сразу кабинет
 
-  window.APP = { $, $$, esc, t, toast, money, num, fmtDate, daysTo, carSvg, cardHtml, FUELS, openModal, closeModal, openCar, requireAuth, renderListings, updateSessionUI, renderPlans, buildDots, ratingRing };
+  window.APP = { renderFleets, reviewsRender: () => Reviews.render(), $, $$, esc, t, toast, money, num, fmtDate, daysTo, carSvg, cardHtml, FUELS, openModal, closeModal, openCar, requireAuth, renderListings, updateSessionUI, renderPlans, buildDots, ratingRing };
 })();

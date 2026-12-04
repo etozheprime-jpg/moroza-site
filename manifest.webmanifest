@@ -25,6 +25,7 @@
   ],
   "shortcuts": [
     { "name": "Kabinetas", "short_name": "Kabinetas", "url": "./?source=shortcut#cabinet", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "LTSA patikra", "short_name": "LTSA", "url": "./?source=shortcut#ltsa", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Skelbimai", "short_name": "Skelbimai", "url": "./?source=shortcut#listings", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

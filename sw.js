@@ -1,9 +1,9 @@
 /* MOROZA service worker: precache app shell, network-first HTML, stale-while-revalidate assets, offline fallback. */
-const VERSION = 'moroza-v2.0.0';
+const VERSION = 'moroza-v3.0.0';
 const SHELL = [
   './', 'index.html', 'offline.html', 'privacy.html', 'manifest.webmanifest',
   'css/styles.css',
-  'js/i18n.js', 'js/i18n-content.js', 'js/data.js', 'js/api.js', 'js/app.js', 'js/pages.js', 'js/game.js', 'js/assistant.js', 'js/cabinet.js',
+  'js/i18n.js', 'js/i18n-content.js', 'js/i18n-extra.js', 'js/data.js', 'js/api.js', 'js/app.js', 'js/pages.js', 'js/game.js', 'js/assistant.js', 'js/cabinet.js', 'js/admin.js', 'media/hero-poster.jpg',
   'icons/favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
@@ -23,6 +23,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;           // сторонние запросы не кэшируем
   if (url.pathname.startsWith('/api/')) return;           // API всегда из сети
+  if (/\.(mp4|webm)$/.test(url.pathname)) return;          // видео: Range-запросы отдаёт браузер/сервер напрямую
 
   if (req.mode === 'navigate') {
     e.respondWith(
