@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="lt" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MOROZA — automobilių nuoma, pardavimas ir išperkamoji nuoma taksi darbui Lietuvoje</title>
+  <meta name="description" content="MOROZA — skaidri platforma taksi vairuotojams ir autoparkams Lietuvoje: Toyota, Lexus, Tesla, Chrysler nuoma, pardavimas ir išperkamoji nuoma darbui su Bolt ir Uber.">
+  <meta name="keywords" content="taksi automobilio nuoma Vilnius, išperkamoji nuoma, Bolt automobilis, Uber automobilis, Toyota Prius nuoma, Tesla nuoma taksi, autoparkas">
+  <meta name="theme-color" content="#0A0D12">
+  <meta name="color-scheme" content="dark light">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://moroza.lt/">
+  <link rel="alternate" hreflang="lt" href="https://moroza.lt/">
+  <link rel="alternate" hreflang="ru" href="https://moroza.lt/?lang=ru">
+  <link rel="alternate" hreflang="en" href="https://moroza.lt/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://moroza.lt/">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MOROZA">
+  <meta property="og:url" content="https://moroza.lt/">
+  <meta property="og:title" content="MOROZA — automobiliai taksi darbui Lietuvoje">
+  <meta property="og:description" content="Nuoma, pardavimas ir išperkamoji nuoma vairuotojams ir autoparkams. Bolt, Uber ir kitos platformos.">
+  <meta property="og:image" content="https://moroza.lt/icons/og-image.png">
+  <meta property="og:locale" content="lt_LT">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MOROZA — automobiliai taksi darbui Lietuvoje">
+  <meta name="twitter:description" content="Nuoma, pardavimas ir išperkamoji nuoma vairuotojams ir autoparkams.">
+  <meta name="twitter:image" content="https://moroza.lt/icons/og-image.png">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MOROZA">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Schema.org: Organization + AutoDealer + FAQPage (Product/Offer генерируется в js/seo.js) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://moroza.lt/#org",
+        "name": "MOROZA",
+        "url": "https://moroza.lt/",
+        "logo": "https://moroza.lt/icons/icon-512.png",
+        "email": "info@moroza.lt",
+        "areaServed": "LT",
+        "sameAs": []
+      },
+      {
+        "@type": "AutoDealer",
+        "@id": "https://moroza.lt/#dealer",
+        "name": "MOROZA",
+        "parentOrganization": {"@id": "https://moroza.lt/#org"},
+        "url": "https://moroza.lt/",
+        "image": "https://moroza.lt/icons/og-image.png",
+        "priceRange": "€€",
+        "address": {"@type": "PostalAddress", "addressLocality": "Vilnius", "addressCountry": "LT"},
+        "areaServed": ["Vilnius", "Kaunas", "Klaipėda", "Šiauliai", "Panevėžys"],
+        "knowsLanguage": ["lt", "ru", "en"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://moroza.lt/#faq",
+        "mainEntity": [
+          {"@type": "Question", "name": "Kas yra išperkamoji nuoma?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Tai nuoma, kai kiekviena savaitinė įmoka dalinai padengia automobilio kainą, o termino pabaigoje automobilis tampa jūsų."}},
+          {"@type": "Question", "name": "Kiek automobilių galiu paskelbti nemokamai?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Iki 3 automobilių nemokamai. Nuo 4-ojo automobilio skelbimas mokamas pagal pasirinktą planą."}},
+          {"@type": "Question", "name": "Ar automobiliai tinka Bolt ir Uber?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Taip, kataloge pateikiami automobiliai, atitinkantys pavėžėjimo platformų reikalavimus Lietuvoje."}}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json" id="ld-offers">{}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Pereiti prie turinio</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-row">
+      <a class="logo" href="./" data-route="home" aria-label="MOROZA">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1D4ED8"/><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="8.5" r="2" fill="#93C5FD"/></svg>
+        <span>MOROZA</span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main">
+        <a href="?p=nuoma" data-route="nuoma" data-i18n="nav.rent">Automobilių nuoma</a>
+        <a href="?p=isperkamoji-nuoma" data-route="isperkamoji-nuoma" data-i18n="nav.buyout">Išperkamoji nuoma</a>
+        <a href="?p=apie-mus" data-route="apie-mus" data-i18n="nav.about">Apie mus</a>
+        <a href="?p=autoparkams" data-route="autoparkams" data-i18n="nav.forFleets">Autoparkams</a>
+        <a href="?p=vairuotojams" data-route="vairuotojams" data-i18n="nav.forDrivers">Vairuotojams</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="lt" aria-pressed="true">LT</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" data-open="auth" data-auth-mode="login" data-i18n="nav.login" id="btnLogin">Prisijungti</button>
+        <button class="btn btn-primary btn-sm" type="button" data-open="auth" data-auth-mode="register" data-i18n="nav.register" id="btnRegister">Registruotis</button>
+        <button class="btn btn-primary btn-sm hidden" type="button" id="btnCabinet" data-i18n="nav.cabinet">Kabinetas</button>
+        <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Правый вертикальный индикатор секций -->
+  <nav class="section-dots" id="sectionDots" aria-label="Sections"></nav>
+
+  <main id="main">
+   <!-- ===================== LANDING ===================== -->
+   <div class="view" data-view="home">
+    <!-- 1. HERO -->
+    <section class="screen hero" id="hero" data-title-key="nav.home">
+      <div class="hero-bg" aria-hidden="true"><div class="grid-lines"></div><div class="glow"></div></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n-html="hero.title">Automobilis darbui taksi — <span class="accent">be paslėptų sąlygų</span></h1>
+          <p class="lead" data-i18n="hero.lead">MOROZA sujungia vairuotojus ir autoparkus.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="?p=nuoma" data-route="nuoma" data-i18n="cta.rent">Nuoma</a>
+            <a class="btn btn-outline btn-lg" href="?p=isperkamoji-nuoma" data-route="isperkamoji-nuoma" data-i18n="cta.buyout">Išperkamoji nuoma</a>
+            <a class="btn btn-outline btn-lg" href="#listings" data-deal-filter="sale" data-i18n="cta.buy">Pirkimas</a>
+          </div>
+        </div>
+
+        <aside class="quick-auth card" aria-labelledby="qaTitle">
+          <h2 id="qaTitle" data-i18n="auth.quickTitle">Greitas prisijungimas</h2>
+          <p class="muted" data-i18n="auth.quickText">Registracija atveria visus autoparkus, kontaktus ir asmeninį kabinetą.</p>
+          <form class="qa-form" id="quickAuthForm" novalidate>
+            <label class="sr-only" for="qaEmail">Email</label>
+            <input id="qaEmail" name="email" type="email" inputmode="email" autocomplete="email" required data-i18n-ph="auth.emailPh" placeholder="jusu@pastas.lt">
+            <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary w-100" type="submit" data-i18n="auth.continueEmail">Tęsti su el. paštu</button>
+          </form>
+          <div class="divider"><span data-i18n="auth.or">arba</span></div>
+          <div class="oauth-row">
+            <button class="btn btn-social" type="button" data-provider="google">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+              Google</button>
+            <button class="btn btn-social" type="button" data-provider="apple">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6s1.7-.8 3.3-.8 2 .8 3.4.8 2.2-1.3 3-2.5a10 10 0 0 0 1.4-2.8 4.4 4.4 0 0 1-2.4-4.2zM13.9 5.1A4.4 4.4 0 0 0 15 1.8a4.5 4.5 0 0 0-3 1.5 4.2 4.2 0 0 0-1 3.2c1.1.1 2.2-.6 2.9-1.4z"/></svg>
+              iCloud</button>
+            <button class="btn btn-social" type="button" data-provider="phone">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+              <span data-i18n="auth.phone">Telefonas</span></button>
+          </div>
+          <button class="link-btn" type="button" data-open="install" data-i18n="pwa.howTo">Kaip įdiegti į telefono ekraną?</button>
+        </aside>
+      </div>
+      <a class="scroll-hint" href="#listings" aria-label="Scroll"><span></span></a>
+    </section>
+
+    <!-- 2. NEW LISTINGS -->
+    <section class="screen" id="listings" data-title-key="nav.listings" aria-labelledby="listingsTitle">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="listings.eyebrow">Šviežiausi pasiūlymai</p>
+            <h2 id="listingsTitle" data-i18n="listings.title">Nauji skelbimai</h2>
+          </div>
+          <div class="strip-nav">
+            <button class="icon-btn" type="button" data-strip="-1" aria-label="Prev">‹</button>
+            <button class="icon-btn" type="button" data-strip="1" aria-label="Next">›</button>
+          </div>
+        </header>
+
+        <form class="filters" id="filters" aria-label="Filters">
+          <div class="chip-group" role="radiogroup" aria-label="Deal">
+            <button type="button" class="chip active" data-deal="all" data-i18n="filter.all">Visi</button>
+            <button type="button" class="chip" data-deal="rent" data-i18n="deal.rent">Nuoma</button>
+            <button type="button" class="chip" data-deal="sale" data-i18n="deal.sale">Pardavimas</button>
+            <button type="button" class="chip" data-deal="buyout" data-i18n="deal.buyout">Išperkamoji</button>
+          </div>
+          <select id="fBrand" aria-label="Brand"></select>
+          <select id="fModel" aria-label="Model"></select>
+          <select id="fPower" aria-label="Fuel"></select>
+          <select id="fSort" aria-label="Sort">
+            <option value="new" data-i18n="filter.sortNew">Naujausi</option>
+            <option value="price" data-i18n="filter.sortPrice">Pigiausi</option>
+            <option value="year" data-i18n="filter.sortYear">Naujesni metai</option>
+          </select>
+          <button type="reset" class="btn btn-ghost btn-sm" data-i18n="filter.reset">Išvalyti</button>
+        </form>
+
+        <div class="strip" id="listingStrip" tabindex="0" aria-live="polite"></div>
+        <div class="strip-foot">
+          <span class="muted small" id="listingCount"></span>
+          <span class="strip-links">
+            <a class="btn btn-outline btn-sm" href="?p=nuoma" data-route="nuoma" data-i18n="listings.allRent">Visi nuomos skelbimai →</a>
+            <a class="btn btn-outline btn-sm" href="?p=isperkamoji-nuoma" data-route="isperkamoji-nuoma" data-i18n="listings.allBuyout">Visi išperkamosios skelbimai →</a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TOP-3 FLEETS -->
+    <section class="screen" id="fleets" data-title-key="nav.fleets" aria-labelledby="fleetsTitle">
+      <div class="container">
+        <header class="section-head center-head">
+          <div>
+            <p class="eyebrow" data-i18n="fleets.eyebrow">Reitingas</p>
+            <h2 id="fleetsTitle" data-i18n="fleets.title">TOP-3 autoparkai</h2>
+            <p class="muted" data-i18n="fleets.text">Kiti autoparkai matomi tik registruotiems naudotojams.</p>
+          </div>
+        </header>
+        <div class="fleet-arena" id="fleetArena">
+          <div class="fleet-side left" id="fleetLeft"></div>
+          <div class="fleet-top" id="fleetTop"></div>
+          <div class="fleet-side right" id="fleetRight"></div>
+        </div>
+        <div class="center"><button class="btn btn-primary" type="button" data-open="auth" data-auth-mode="register" data-i18n="fleets.unlock" id="fleetUnlockBtn">Registruotis ir atrakinti visus</button></div>
+      </div>
+    </section>
+
+    <!-- 4. REVIEWS -->
+    <section class="screen" id="reviews" data-title-key="nav.reviews" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="reviews.eyebrow">Atsiliepimai</p>
+            <h2 id="reviewsTitle" data-i18n="reviews.title">Ką sako vairuotojai</h2>
+            <p class="muted" data-i18n="reviews.text">Nuomojo ar išsipirko automobilį per MOROZA.</p>
+          </div>
+          <div class="strip-nav">
+            <button class="icon-btn" type="button" data-rev="-1" aria-label="Prev">‹</button>
+            <button class="icon-btn" type="button" data-rev="1" aria-label="Next">›</button>
+          </div>
+        </header>
+        <div class="rev-filter chip-group" role="radiogroup" aria-label="Reviews">
+          <button type="button" class="chip active" data-revf="all" data-i18n="filter.all">Visi</button>
+          <button type="button" class="chip" data-revf="rent" data-i18n="reviews.rented">Nuomojo</button>
+          <button type="button" class="chip" data-revf="buyout" data-i18n="reviews.bought">Išsipirko</button>
+        </div>
+        <div class="rev-track" id="revTrack" aria-live="off"></div>
+        <div class="rev-dots" id="revDots"></div>
+        <div class="center"><button class="btn btn-outline" type="button" id="revWrite" data-i18n="reviews.write">Palikti atsiliepimą</button></div>
+      </div>
+    </section>
+
+    <!-- 5. MINI-GAME -->
+    <section class="screen" id="game" data-title-key="nav.game" aria-labelledby="gameTitle">
+      <div class="container game-wrap">
+        <div class="game-copy">
+          <p class="eyebrow">MOROZA Shift</p>
+          <h2 id="gameTitle" data-i18n="game.title">Taxi Rush</h2>
+          <p class="muted" data-i18n="game.text">Venkite kamščių ir baudų, rinkite užsakymus.</p>
+          <ul class="legend">
+            <li><i class="lg lg-order"></i><span data-i18n="game.order">Užsakymas +10</span></li>
+            <li><i class="lg lg-bolt"></i><span data-i18n="game.bolt">Kuras / įkrova +25</span></li>
+            <li><i class="lg lg-jam"></i><span data-i18n="game.jam">Kamštis — gyvybė</span></li>
+            <li><i class="lg lg-fine"></i><span data-i18n="game.fine">Bauda −30</span></li>
+          </ul>
+          <p class="small muted" data-i18n="game.controls">Valdymas: ← → / A D arba perbraukite ekraną.</p>
+          <div class="scoreboard">
+            <h3 data-i18n="game.records">Rekordai</h3>
+            <ol id="gameRecords"></ol>
+          </div>
+        </div>
+        <div class="game-stage card">
+          <canvas id="gameCanvas" width="360" height="560" aria-label="Taxi Rush game" role="img"></canvas>
+          <div class="game-hud"><span>⭐ <b id="gScore">0</b></span><span>❤ <b id="gLives">3</b></span><span>⚡ <b id="gEnergy">100</b>%</span></div>
+          <div class="game-overlay" id="gameOverlay">
+            <p id="gameMsg"></p>
+            <button class="btn btn-primary" type="button" id="gameStart"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTS -->
+    <section class="screen" id="contacts" data-title-key="nav.contacts" aria-labelledby="contactsTitle">
+      <div class="container contacts-grid">
+        <div>
+          <p class="eyebrow" data-i18n="contacts.eyebrow">Susisiekite</p>
+          <h2 id="contactsTitle" data-i18n="contacts.title">Kontaktai</h2>
+          <address class="contact-list">
+            <a href="mailto:info@moroza.lt">info@moroza.lt</a>
+            <a href="tel:+37060000000">+370 600 00000</a>
+            <span>Vilnius, Lietuva</span>
+          </address>
+          <div class="messengers">
+            <a class="btn btn-outline btn-sm" href="https://wa.me/37060000000" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-outline btn-sm" href="https://t.me/moroza_lt" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-outline btn-sm" href="viber://chat?number=%2B37060000000">Viber</a>
+          </div>
+          <div class="legal small muted">
+            <p data-i18n="contacts.legal1">MOROZA, UAB</p>
+            <p data-i18n="contacts.legal2">BDAR</p>
+          </div>
+        </div>
+        <form class="card contact-form" id="contactForm" novalidate>
+          <label><span data-i18n="form.name">Vardas</span><input name="name" required maxlength="80" autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+          <label><span data-i18n="form.role">Aš esu</span>
+            <select name="role"><option value="driver" data-i18n="role.driver">Vairuotojas</option><option value="fleet" data-i18n="role.fleet">Autoparkas</option></select></label>
+          <label><span data-i18n="form.msg">Žinutė</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" name="consent" required><span data-i18n="form.consent">Sutinku</span></label>
+          <button class="btn btn-primary" type="submit" data-i18n="form.send">Siųsti</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+   </div>
+
+   <!-- ===================== PAGES (rendered by js/pages.js) ===================== -->
+   <div class="view hidden" data-view="page" id="pageView"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>© <span id="year"></span> MOROZA · <a href="mailto:info@moroza.lt">info@moroza.lt</a></span>
+      <nav>
+        <a href="?p=nuoma" data-route="nuoma" data-i18n="nav.rent">Automobilių nuoma</a>
+        <a href="?p=isperkamoji-nuoma" data-route="isperkamoji-nuoma" data-i18n="nav.buyout">Išperkamoji nuoma</a>
+        <a href="?p=autoparkams" data-route="autoparkams" data-i18n="nav.forFleets">Autoparkams</a>
+        <a href="?p=vairuotojams" data-route="vairuotojams" data-i18n="nav.forDrivers">Vairuotojams</a>
+        <button class="link-btn" type="button" data-open="cookies-settings" data-i18n="footer.cookies">Slapukų nustatymai</button>
+        <button class="link-btn" type="button" data-open="install" data-i18n="footer.install">Įdiegti programėlę</button>
+        <a href="privacy.html" data-i18n="footer.privacy">Privatumo politika</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============ CABINET (SPA view) ============ -->
+  <div class="cabinet hidden" id="cabinet" role="dialog" aria-modal="true" aria-labelledby="cabTitle">
+    <div class="cab-shell">
+      <aside class="cab-side">
+        <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1D4ED8"/><path d="M9 29V12l11 10 11-10v17" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MOROZA</span></div>
+        <div class="role-switch" role="tablist">
+          <button type="button" role="tab" data-role="driver" data-i18n="role.driver">Vairuotojas</button>
+          <button type="button" role="tab" data-role="fleet" data-i18n="role.fleet">Autoparkas</button>
+        </div>
+        <nav class="cab-nav" id="cabNav"></nav>
+        <div class="cab-user"><span id="cabEmail"></span><button class="link-btn" type="button" id="logoutBtn" data-i18n="cab.logout">Atsijungti</button></div>
+      </aside>
+      <section class="cab-main">
+        <header class="cab-head">
+          <h2 id="cabTitle"></h2>
+          <button class="icon-btn" type="button" id="cabClose" aria-label="Close">✕</button>
+        </header>
+        <div id="cabView" class="cab-view"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ MODALS ============ -->
+  <dialog class="modal" id="modal-auth" aria-labelledby="authTitle">
+    <form method="dialog" class="modal-close"><button aria-label="Close">✕</button></form>
+    <h2 id="authTitle" data-i18n="auth.title">Prisijungimas</h2>
+    <div class="auth-tabs"><button type="button" data-auth-tab="login" data-i18n="nav.login">Prisijungti</button><button type="button" data-auth-tab="register" data-i18n="nav.register">Registruotis</button></div>
+    <form id="authForm" novalidate>
+      <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+      <fieldset class="role-pick" id="rolePick"><legend data-i18n="form.role">Aš esu</legend>
+        <label><input type="radio" name="role" value="driver" checked><span data-i18n="role.driver">Vairuotojas</span></label>
+        <label><input type="radio" name="role" value="fleet"><span data-i18n="role.fleet">Autoparkas</span></label>
+      </fieldset>
+      <p class="small muted" data-i18n="auth.magic">Atsiųsime vienkartinę prisijungimo nuorodą — slaptažodžio nereikia.</p>
+      <button class="btn btn-primary w-100" type="submit" data-i18n="auth.continueEmail">Tęsti su el. paštu</button>
+    </form>
+    <div class="oauth-row">
+      <button class="btn btn-social" type="button" data-provider="google">Google</button>
+      <button class="btn btn-social" type="button" data-provider="apple">iCloud</button>
+      <button class="btn btn-social" type="button" data-provider="phone" data-i18n="auth.phone">Telefonas</button>
+    </div>
+    <form id="phoneForm" class="hidden" novalidate>
+      <label><span data-i18n="auth.phone">Telefonas</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+370 6xx xxxxx" pattern="^\+?370\s?6\d{2}\s?\d{5}$" required></label>
+      <button class="btn btn-primary w-100" type="submit" data-i18n="auth.sendSms">Gauti SMS kodą</button>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="modal-car" aria-labelledby="carTitle"></dialog>
+
+  <dialog class="modal modal-wide" id="modal-plans" aria-labelledby="plansTitle">
+    <form method="dialog" class="modal-close"><button aria-label="Close">✕</button></form>
+    <h2 id="plansTitle" data-i18n="paywall.title">Nemokamas limitas išnaudotas</h2>
+    <p class="muted" data-i18n="paywall.text">Nemokamai galima paskelbti iki 3 automobilių. 4-asis ir kiti skelbimai — pagal planą arba už vieną vietą.</p>
+    <div id="plansModalGrid"></div>
+  </dialog>
+
+  <dialog class="modal" id="modal-review" aria-labelledby="revTitle">
+    <form method="dialog" class="modal-close"><button aria-label="Close">✕</button></form>
+    <h2 id="revTitle" data-i18n="reviews.write">Palikti atsiliepimą</h2>
+    <form id="reviewForm" novalidate>
+      <fieldset class="stars" id="revStars"><legend class="sr-only">Rating</legend></fieldset>
+      <label><span data-i18n="car.deal">Sandoris</span><select name="deal"><option value="rent" data-i18n="reviews.rented">Nuomojo</option><option value="buyout" data-i18n="reviews.bought">Išsipirko</option></select></label>
+      <label><span data-i18n="cab.car">Automobilis</span><input name="car" maxlength="60" required placeholder="Toyota Prius"></label>
+      <label><span data-i18n="form.msg">Žinutė</span><textarea name="text" rows="4" maxlength="600" required></textarea></label>
+      <p class="small muted" data-i18n="reviews.moderation">Atsiliepimas bus paskelbtas po moderavimo.</p>
+      <button class="btn btn-primary w-100" type="submit" data-i18n="form.send">Siųsti</button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modal-install" aria-labelledby="installTitle">
+    <form method="dialog" class="modal-close"><button aria-label="Close">✕</button></form>
+    <h2 id="installTitle" data-i18n="pwa.title">Įdiekite MOROZA į telefono ekraną</h2>
+    <div class="install-tabs" role="tablist">
+      <button type="button" role="tab" data-os="ios" aria-selected="true">iPhone · Safari</button>
+      <button type="button" role="tab" data-os="android" aria-selected="false">Android · Chrome</button>
+      <button type="button" role="tab" data-os="desktop" aria-selected="false">Desktop</button>
+    </div>
+    <ol class="install-steps" id="installSteps"></ol>
+    <button class="btn btn-primary w-100 hidden" type="button" id="installNow" data-i18n="pwa.installNow">Įdiegti dabar</button>
+  </dialog>
+
+  <dialog class="modal" id="modal-camera" aria-labelledby="camTitle">
+    <form method="dialog" class="modal-close"><button aria-label="Close">✕</button></form>
+    <h2 id="camTitle" data-i18n="cam.title">Dokumento nuotrauka</h2>
+    <div class="cam-box">
+      <video id="camVideo" playsinline autoplay muted></video>
+      <canvas id="camCanvas" class="hidden"></canvas>
+      <div class="cam-frame" aria-hidden="true"></div>
+    </div>
+    <form id="camForm" class="cam-form">
+      <label><span data-i18n="cam.type">Dokumento tipas</span>
+        <select name="type" id="camType">
+          <option value="kasko">KASKO</option><option value="tpvca">TPVCA</option><option value="ta" data-i18n="doc.ta">Techninė apžiūra (TA)</option>
+          <option value="license" data-i18n="doc.license">Vairuotojo pažymėjimas</option><option value="reg" data-i18n="doc.reg">Registracijos liudijimas</option>
+          <option value="act" data-i18n="doc.act">Perdavimo aktas</option><option value="contract" data-i18n="doc.contract">Sutartis</option>
+        </select></label>
+      <label><span data-i18n="cam.attach">Priskirti</span><select name="target" id="camTarget"></select></label>
+      <label><span data-i18n="cam.expires">Galioja iki</span><input type="date" name="expires" id="camExpires"></label>
+      <div class="cam-actions">
+        <button class="btn btn-primary" type="button" id="camShot" data-i18n="cam.shoot">Fotografuoti</button>
+        <button class="btn btn-ghost hidden" type="button" id="camRetake" data-i18n="cam.retake">Iš naujo</button>
+        <label class="btn btn-outline file-btn"><input type="file" accept="image/*,application/pdf" capture="environment" id="camFile" hidden><span data-i18n="cam.file">Įkelti failą</span></label>
+        <button class="btn btn-primary hidden" type="submit" id="camSave" data-i18n="cam.save">Išsaugoti</button>
+      </div>
+      <p class="small muted" id="camMsg" role="status"></p>
+    </form>
+  </dialog>
+
+  <!-- Cookie banner -->
+  <div class="cookie-banner hidden" id="cookieBanner" role="region" aria-label="Cookies">
+    <div>
+      <strong data-i18n="cookies.title">Slapukai</strong>
+      <p data-i18n="cookies.text">Naudojame būtinus slapukus svetainei veikti. Analitiniai ir rinkodaros slapukai — tik su jūsų sutikimu.</p>
+      <div class="cookie-opts hidden" id="cookieOpts">
+        <label class="check"><input type="checkbox" checked disabled><span data-i18n="cookies.necessary">Būtini</span></label>
+        <label class="check"><input type="checkbox" id="ckAnalytics"><span data-i18n="cookies.analytics">Analitika</span></label>
+        <label class="check"><input type="checkbox" id="ckMarketing"><span data-i18n="cookies.marketing">Rinkodara</span></label>
+      </div>
+    </div>
+    <div class="cookie-actions">
+      <button class="btn btn-ghost btn-sm" type="button" id="ckSettings" data-i18n="cookies.settings">Nustatymai</button>
+      <button class="btn btn-outline btn-sm" type="button" id="ckReject" data-i18n="cookies.reject">Tik būtini</button>
+      <button class="btn btn-primary btn-sm" type="button" id="ckAccept" data-i18n="cookies.accept">Priimti visus</button>
+    </div>
+  </div>
+
+  <!-- AI assistant (block 5) -->
+  <div class="assistant" id="assistant">
+    <div class="as-teaser hidden" id="asTeaser" role="status">
+      <button class="as-teaser-close" type="button" aria-label="Close">✕</button>
+      <p id="asTeaserText"></p>
+    </div>
+    <section class="as-panel hidden" id="asPanel" aria-label="AI assistant">
+      <header><div class="as-avatar">AI</div><div><strong data-i18n="as.name">MOROZA asistentas</strong><small id="asStatus" data-i18n="as.online">Prisijungęs</small></div>
+        <select id="asLang" aria-label="Assistant language"><option value="lt">LT</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" type="button" id="asMinimize" aria-label="Minimize">—</button></header>
+      <div class="as-log" id="asLog" aria-live="polite"></div>
+      <div class="as-quick" id="asQuick"></div>
+      <form class="as-input" id="asForm">
+        <button type="button" class="icon-btn as-mic" id="asMic" aria-label="Voice input" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v7a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg></button>
+        <input id="asText" autocomplete="off" maxlength="500" data-i18n-ph="as.placeholder" placeholder="Paklauskite...">
+        <button class="btn btn-primary btn-sm" type="submit" data-i18n="as.send">Siųsti</button>
+      </form>
+    </section>
+    <button class="as-fab" type="button" id="asFab" aria-label="AI assistant" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9 9 0 0 0-8 13.2L3 21l5.9-1A9 9 0 1 0 12 2zm-4 10a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 8 12zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">MOROZA reikia JavaScript. / Для работы MOROZA нужен JavaScript.</p></noscript>
+
+  <script src="js/i18n.js" defer></script>
+  <script src="js/i18n-content.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/game.js" defer></script>
+  <script src="js/assistant.js" defer></script>
+  <script src="js/cabinet.js" defer></script>
+</body>
+</html>
