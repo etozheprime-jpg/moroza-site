@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { locales, ogLocale, type Locale } from "./i18n";
 
 /** Production domain. Set NEXT_PUBLIC_SITE_URL when the domain is bought. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://moroza.lt").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://moroza-site.etozheprime.workers.dev").replace(/\/$/, "");
+/** Search engines are kept out until the real domain and real listings are live. Set NEXT_PUBLIC_ALLOW_INDEXING=1 to open. */
+export const ALLOW_INDEX = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "1";
 export const SITE_NAME = "MOROZA";
 
 /** Build a localized path: href("lt", "/cars") -> "/lt/cars" */

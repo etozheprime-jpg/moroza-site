@@ -3,7 +3,7 @@ import { Onest } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getDict, hasLocale, locales } from "@/lib/i18n";
-import { SITE_NAME, SITE_URL, jsonLd, pageMeta } from "@/lib/site";
+import { ALLOW_INDEX, SITE_NAME, SITE_URL, jsonLd, pageMeta } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: `${t.home.title} | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
     applicationName: SITE_NAME,
     formatDetection: { telephone: false },
+    ...(ALLOW_INDEX ? {} : { robots: { index: false, follow: false } }),
   };
 }
 
