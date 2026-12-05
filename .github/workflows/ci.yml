@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci
+      NEXT_PUBLIC_SITE_URL: https://moroza.app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run i18n:check
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: npm run build
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migrations + flow/RLS test on plain Postgres
+        env: { PGPASSWORD: postgres }
+        run: |
+          cat supabase/tests/local_stub.sql $(ls supabase/migrations/*.sql | grep -v -e _cron -e _realtime) > /tmp/all.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q -f /tmp/all.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q -f supabase/tests/flow_test.sql

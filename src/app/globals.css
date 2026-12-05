@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-neutral-soft: var(--neutral-soft);
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 4px 16px -4px rgb(11 18 32 / 0.08);
+  --shadow-pop: 0 10px 40px -12px rgb(11 18 32 / 0.25);
+}
+
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --border: #e2e7ef;
+  --ink: #0b1220;
+  --muted: #4b5567;
+  --subtle: #7a8496;
+  --brand: #1d4ed8;
+  --brand-ink: #ffffff;
+  --brand-soft: #e6edff;
+  --ok: #0f7a4a;
+  --ok-soft: #e3f6ec;
+  --warn: #9a5b00;
+  --warn-soft: #fff3db;
+  --bad: #b42318;
+  --bad-soft: #fde8e6;
+  --neutral-soft: #eceff4;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0f1a;
+  --surface: #111827;
+  --surface-2: #172033;
+  --border: #243049;
+  --ink: #eef2f8;
+  --muted: #a9b3c4;
+  --subtle: #7d889c;
+  --brand: #5b8cff;
+  --brand-ink: #0a0f1a;
+  --brand-soft: #172446;
+  --ok: #3ecf8e;
+  --ok-soft: #12301f;
+  --warn: #f5b546;
+  --warn-soft: #33270f;
+  --bad: #ff7a6e;
+  --bad-soft: #3a1714;
+  --neutral-soft: #1c2638;
+  color-scheme: dark;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+::selection { background: var(--brand-soft); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up { animation: fade-up 0.35s ease-out both; }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
